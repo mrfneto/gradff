@@ -5,6 +5,12 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/),
 e este projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.2.0] - 2025-09-17
+### Alterado
+- Refatorado `AuthenticatedLayout`:
+  - Removido menu mobile lateral
+  - Adicionados links de navegação ao dropdown no mobile
+
 ## [0.1.0] - 2025-09-17
 
 ### Adicionado

@@ -1,0 +1,15 @@
+# Changelog
+
+Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
+
+O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/),
+e este projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+## [0.1.0] - 2025-09-17
+
+### Adicionado
+
+- Instalação do Laravel 12 com Breeze
+- Configuração do Inertia.js com Vue.js
+- Estrutura inicial de autenticação (login, registro, recuperação de senha)
+- Configuração base do Vite e Tailwind CSS

@@ -5,6 +5,22 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/),
 e este projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.1.5] - 2025-09-18
+
+### Added
+
+- Métodos `create`, `store`, `edit` e `update` no `MenuController`.
+- Página `Menu/Form.vue` para criação e edição de menus.
+
+## [0.1.4] - 2025-09-18
+
+### Added
+
+- Componente `Breadcrumb.vue`:
+    - Separador `ChevronRight` entre os itens.
+    - Último item exibido como texto estático com `aria-current="page"`.
+    - Melhorias de contraste e acessibilidade.
+
 ## [0.1.3] - 2025-09-18
 
 ### Added

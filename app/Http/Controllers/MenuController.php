@@ -13,7 +13,9 @@ class MenuController extends Controller
      */
     public function index()
     {
-        $menus = Menu::query()->orderBy('order')->paginate(10)->through(fn ($menu) => [
+        $menus = Menu::query()->orderBy('order')
+        ->orderBy('title')
+        ->paginate(10)->through(fn ($menu) => [
             'id' => $menu->id,
             'title' => $menu->title,
             'slug' => $menu->slug,
@@ -32,7 +34,16 @@ class MenuController extends Controller
      */
     public function create()
     {
-        //
+        return Inertia::render('Menu/Form', [
+            'menu' => null
+            // 'menu' => [
+            //     'id' => null,
+            //     'name' => '',
+            //     'slug' => '',
+            //     'order' => 0,
+            //     'active' => true
+            // ]
+        ]);
     }
 
     /**
@@ -40,7 +51,16 @@ class MenuController extends Controller
      */
     public function store(Request $request)
     {
-        //
+         $data = $request->validate([
+            'title'  => ['required', 'string', 'max:255', 'unique:menus,slug'],
+            'active' => ['boolean'],
+            'order'  => ['nullable', 'integer'],
+        ]);
+
+        Menu::create($data);
+
+        return redirect()->route('menus.index')
+            ->with('success', 'Menu criado com sucesso!');
     }
 
     /**
@@ -56,7 +76,9 @@ class MenuController extends Controller
      */
     public function edit(Menu $menu)
     {
-        //
+        return Inertia::render('Menu/Form', [
+            'menu' => $menu,
+        ]);
     }
 
     /**
@@ -64,7 +86,16 @@ class MenuController extends Controller
      */
     public function update(Request $request, Menu $menu)
     {
-        //
+         $data = $request->validate([
+            'title'  => ['required', 'string', 'max:255', 'unique:menus,slug,' . $menu->id],
+            'active' => ['boolean'],
+            'order'  => ['nullable', 'integer'],
+        ]);
+
+        $menu->update($data);
+
+        return redirect()->route('menus.index')
+            ->with('success', 'Menu atualizado com sucesso!');
     }
 
     /**

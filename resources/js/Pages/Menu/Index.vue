@@ -1,4 +1,5 @@
 <script setup>
+import Breadcrumb from '@/Components/Breadcrumb.vue';
 import PrimaryButton from '@/Components/PrimaryButton.vue';
 import SecondaryButton from '@/Components/SecondaryButton.vue';
 import TextInput from '@/Components/TextInput.vue';
@@ -18,11 +19,7 @@ const search = ref('');
 
     <AuthenticatedLayout>
         <template #header>
-            <h2
-                class="text-xl font-semibold leading-tight text-gray-800 dark:text-gray-200"
-            >
-                Menus
-            </h2>
+            <Breadcrumb :links="[{ label: 'Menus', href: 'menus.index' }]" />
         </template>
 
         <div class="py-12">
@@ -43,9 +40,13 @@ const search = ref('');
                             />
                         </div>
 
-                        <PrimaryButton class="w-full justify-center md:w-auto">
-                            Cadastrar
-                        </PrimaryButton>
+                        <Link :href="route('menus.create')">
+                            <PrimaryButton
+                                class="w-full justify-center md:w-auto"
+                            >
+                                Cadastrar
+                            </PrimaryButton>
+                        </Link>
                     </div>
 
                     <!-- Table List-->
@@ -94,7 +95,9 @@ const search = ref('');
                                         }}
                                     </td>
                                     <td class="flex justify-end px-4 py-3">
-                                        <Link href="#">
+                                        <Link
+                                            :href="route('menus.edit', menu.id)"
+                                        >
                                             <SecondaryButton
                                                 size="sm"
                                                 variant="outline"

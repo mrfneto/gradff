@@ -1,0 +1,149 @@
+<script setup>
+import PrimaryButton from '@/Components/PrimaryButton.vue';
+import SecondaryButton from '@/Components/SecondaryButton.vue';
+import TextInput from '@/Components/TextInput.vue';
+import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
+import { Head, Link } from '@inertiajs/vue3';
+import { ref } from 'vue';
+
+defineProps({
+    menus: Object,
+});
+
+const search = ref('');
+</script>
+
+<template>
+    <Head title="Menus" />
+
+    <AuthenticatedLayout>
+        <template #header>
+            <h2
+                class="text-xl font-semibold leading-tight text-gray-800 dark:text-gray-200"
+            >
+                Menus
+            </h2>
+        </template>
+
+        <div class="py-12">
+            <div class="mx-auto max-w-7xl sm:px-6 lg:px-8">
+                <div
+                    class="overflow-hidden bg-white shadow-sm sm:rounded-lg dark:bg-gray-800"
+                >
+                    <!-- Table Header -->
+                    <div
+                        class="flex flex-col items-center justify-between space-y-3 p-4 md:flex-row md:space-x-4 md:space-y-0"
+                    >
+                        <div class="w-full md:w-1/2 lg:w-1/3">
+                            <TextInput
+                                type="text"
+                                placeholder="Pesquisar"
+                                class="w-full"
+                                v-model="search"
+                            />
+                        </div>
+
+                        <PrimaryButton class="w-full justify-center md:w-auto">
+                            Cadastrar
+                        </PrimaryButton>
+                    </div>
+
+                    <!-- Table List-->
+                    <div class="overflow-x-auto">
+                        <table
+                            class="w-full text-left text-sm text-gray-500 dark:text-gray-400"
+                        >
+                            <thead
+                                class="bg-gray-50 text-xs uppercase text-gray-700 dark:bg-gray-700 dark:text-gray-400"
+                            >
+                                <tr>
+                                    <th scope="col" class="px-4 py-3">
+                                        Título
+                                    </th>
+                                    <th scope="col" class="px-4 py-3">Slut</th>
+                                    <th scope="col" class="px-4 py-3">Order</th>
+                                    <th scope="col" class="px-4 py-3">
+                                        Status
+                                    </th>
+
+                                    <th scope="col" class="px-4 py-3">
+                                        <span class="sr-only">Actions</span>
+                                    </th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr
+                                    class="border-b dark:border-gray-700"
+                                    v-for="menu in menus.data"
+                                    :key="menu.id"
+                                >
+                                    <th
+                                        scope="row"
+                                        class="whitespace-nowrap px-4 py-3 font-medium text-gray-900 dark:text-white"
+                                    >
+                                        {{ menu.title }}
+                                    </th>
+                                    <td class="px-4 py-3">{{ menu.slug }}</td>
+                                    <td class="px-4 py-3">{{ menu.order }}</td>
+                                    <td class="px-4 py-3">
+                                        {{
+                                            menu.active
+                                                ? 'Publicado'
+                                                : 'Rascunho'
+                                        }}
+                                    </td>
+                                    <td class="flex justify-end px-4 py-3">
+                                        <Link href="#">
+                                            <SecondaryButton
+                                                size="sm"
+                                                variant="outline"
+                                                >Editar</SecondaryButton
+                                            >
+                                        </Link>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <nav
+                            class="flex flex-col items-start justify-between space-y-3 p-4 md:flex-row md:items-center md:space-y-0"
+                            aria-label="Table navigation"
+                        >
+                            <span
+                                class="text-sm font-normal text-gray-500 dark:text-gray-400"
+                            >
+                                Página
+                                <span
+                                    class="font-semibold text-gray-900 dark:text-white"
+                                    >{{ menus.current_page }} de
+                                    {{ menus.last_page }}</span
+                                >
+                            </span>
+                            <ul class="inline-flex items-stretch space-x-2">
+                                <Link
+                                    v-if="menus.prev_page_url"
+                                    :href="menus.prev_page_url"
+                                    preserve-scroll
+                                >
+                                    <SecondaryButton size="sm" variant="outline"
+                                        >Anterior</SecondaryButton
+                                    >
+                                </Link>
+                                <Link
+                                    v-if="menus.next_page_url"
+                                    :href="menus.next_page_url"
+                                    preserve-scroll
+                                >
+                                    <SecondaryButton size="sm" variant="outline"
+                                        >Próxima</SecondaryButton
+                                    >
+                                </Link>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </AuthenticatedLayout>
+</template>

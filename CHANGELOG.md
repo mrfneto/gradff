@@ -5,17 +5,28 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/),
 e este projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
-## [0.3.0] - 2025-09-18
+## [0.1.3] - 2025-09-18
+
 ### Added
+
+- Controller `MenuController@index` para listagem de menus.
+- Página `Menu/Index.vue` com tabela, paginação e ações de edição/criação.
+
+## [0.1.2] - 2025-09-18
+
+### Added
+
 - Criação da Migration `menus` com campos `title`, `slug`, `active` e `order`.
 - Model `Menu`.
 - Factory `MenuFactory` para geração de menus falsos em testes e seeds.
 
-## [0.2.0] - 2025-09-17
+## [0.1.1] - 2025-09-17
+
 ### Alterado
+
 - Refatorado `AuthenticatedLayout`:
-  - Removido menu mobile lateral
-  - Adicionados links de navegação ao dropdown no mobile
+    - Removido menu mobile lateral
+    - Adicionados links de navegação ao dropdown no mobile
 
 ## [0.1.0] - 2025-09-17
 

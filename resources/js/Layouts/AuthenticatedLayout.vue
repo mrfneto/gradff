@@ -14,6 +14,10 @@ const links = [
         label: 'Dashboard',
         href: 'dashboard',
     },
+    {
+        label: 'Menus',
+        href: 'menus.index',
+    },
 ];
 </script>
 

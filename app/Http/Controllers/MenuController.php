@@ -110,6 +110,9 @@ class MenuController extends Controller
      */
     public function destroy(Menu $menu)
     {
-        //
+         $menu->delete();
+
+        return redirect()->route('menus.index')
+            ->with('success', 'Menu removido com sucesso!');
     }
 }

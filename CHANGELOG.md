@@ -5,6 +5,28 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/),
 e este projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.5.6] - 2025-09-21
+
+### Added
+
+- Função de exclusão de menus no `MenuController@destroy`.
+- Botão "Excluir" na tabela de menus em `Menu/Index.vue` com Modal de confirmação.
+
+## [0.1.5] - 2025-09-21
+
+### Changed
+
+- Pesquisa por título em menus agora é reativa:
+    - Filtro executado automaticamente ao digitar.
+    - Adicionado debounce de 500ms para evitar múltiplas requisições.
+    - Histórico de navegação não é poluído ao atualizar a pesquisa.
+
+## [0.1.4] - 2025-09-21
+
+### Added
+
+- Filtro de pesquisa por título na listagem de menus (`MenuController@index` e `Menu/Index.vue`).
+
 ## [0.1.5] - 2025-09-18
 
 ### Added
@@ -20,21 +42,6 @@ e este projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
     - Separador `ChevronRight` entre os itens.
     - Último item exibido como texto estático com `aria-current="page"`.
     - Melhorias de contraste e acessibilidade.
-
-## [0.1.5] - 2025-09-18
-
-### Changed
-
-- Pesquisa por título em menus agora é reativa:
-    - Filtro executado automaticamente ao digitar.
-    - Adicionado debounce de 500ms para evitar múltiplas requisições.
-    - Histórico de navegação não é poluído ao atualizar a pesquisa.
-
-## [0.1.4] - 2025-09-18
-
-### Added
-
-- Filtro de pesquisa por título na listagem de menus (`MenuController@index` e `Menu/Index.vue`).
 
 ## [0.1.3] - 2025-09-18
 

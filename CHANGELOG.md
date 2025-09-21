@@ -21,10 +21,20 @@ e este projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
     - Último item exibido como texto estático com `aria-current="page"`.
     - Melhorias de contraste e acessibilidade.
 
-## [0.1.4] - 2025-09-18
-### Added
-- Filtro de pesquisa por título na listagem de menus (`MenuController@index` e `Menu/Index.vue`).
+## [0.1.5] - 2025-09-18
 
+### Changed
+
+- Pesquisa por título em menus agora é reativa:
+    - Filtro executado automaticamente ao digitar.
+    - Adicionado debounce de 500ms para evitar múltiplas requisições.
+    - Histórico de navegação não é poluído ao atualizar a pesquisa.
+
+## [0.1.4] - 2025-09-18
+
+### Added
+
+- Filtro de pesquisa por título na listagem de menus (`MenuController@index` e `Menu/Index.vue`).
 
 ## [0.1.3] - 2025-09-18
 

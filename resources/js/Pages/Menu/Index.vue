@@ -4,14 +4,23 @@ import PrimaryButton from '@/Components/PrimaryButton.vue';
 import SecondaryButton from '@/Components/SecondaryButton.vue';
 import TextInput from '@/Components/TextInput.vue';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import { Head, Link } from '@inertiajs/vue3';
+import { Head, Link, router } from '@inertiajs/vue3';
 import { ref } from 'vue';
 
-defineProps({
+const props = defineProps({
     menus: Object,
+    filters: Object,
 });
 
-const search = ref('');
+const search = ref(props.filters.search ?? '');
+
+const submitSearch = () => {
+    router.get(
+        route('menus.index'),
+        { search: search.value },
+        { preserveState: true },
+    );
+};
 </script>
 
 <template>
@@ -31,14 +40,17 @@ const search = ref('');
                     <div
                         class="flex flex-col items-center justify-between space-y-3 p-4 md:flex-row md:space-x-4 md:space-y-0"
                     >
-                        <div class="w-full md:w-1/2 lg:w-1/3">
+                        <form
+                            @submit.prevent="submitSearch"
+                            class="w-full md:w-1/2 lg:w-1/3"
+                        >
                             <TextInput
                                 type="text"
                                 placeholder="Pesquisar"
                                 class="w-full"
                                 v-model="search"
                             />
-                        </div>
+                        </form>
 
                         <Link :href="route('menus.create')">
                             <PrimaryButton

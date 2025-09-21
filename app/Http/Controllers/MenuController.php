@@ -11,9 +11,13 @@ class MenuController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $menus = Menu::query()->orderBy('order')
+        $search = $request->input('search');
+        $menus = Menu::query()
+        ->when($search, fn($query) =>
+            $query->where('title', 'like', "%{$search}%")
+        )->orderBy('order')
         ->orderBy('title')
         ->paginate(10)->through(fn ($menu) => [
             'id' => $menu->id,
@@ -25,7 +29,10 @@ class MenuController extends Controller
         ]);
 
         return Inertia::render('Menu/Index', [
-            'menus' => $menus
+            'menus' => $menus,
+            'filters' => [
+                'search' => $search,
+            ],
         ]);
     }
 

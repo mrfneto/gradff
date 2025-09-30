@@ -5,7 +5,12 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/),
 e este projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
-## [0.5.6] - 2025-09-21
+## [0.6.6] - 2025-09-29
+### Added
+- Exibição de mensagens de sucesso e erro nas operaçoes de crud.
+- Integração com flash messages do Inertia para feedback ao usuário.
+
+## [0.1.6] - 2025-09-21
 
 ### Added
 

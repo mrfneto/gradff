@@ -6,6 +6,7 @@ import Dropdown from '@/Components/Dropdown.vue';
 import DropdownLink from '@/Components/DropdownLink.vue';
 import NavLink from '@/Components/NavLink.vue';
 import ResponsiveNavLink from '@/Components/ResponsiveNavLink.vue';
+import FlashMessage from '@/Components/FlashMessage.vue';
 
 const showingNavigationDropdown = ref(false);
 
@@ -125,6 +126,10 @@ const links = [
 
             <!-- Page Content -->
             <main>
+                <div class="mx-auto mt-6 max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <FlashMessage />
+                </div>
+
                 <slot />
             </main>
         </div>
